@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntervAI — Technical Interview Telemetry & Coach</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#08090d',
+                            card: '#0f111a',
+                            dark: '#06070a',
+                            border: '#1f2433',
+                            indigo: '#6366f1',
+                            blue: '#3b82f6',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #08090d;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Modern Professional Surface Card */
+        .professional-card {
+            background-color: #0f111a;
+            border: 1px solid #1f2433;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .professional-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 24px -2px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2433;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col antialiased bg-[#08090d] relative overflow-x-hidden selection:bg-indigo-600 selection:text-white">
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+
+        <!-- Entrance Overlay -->
+        <div id="entrance-overlay" class="fixed inset-0 z-50 bg-[#08090d] flex flex-col items-center justify-center transition-all duration-700 ease-out overflow-hidden">
+            <div class="relative z-10 text-center max-w-md px-6 flex flex-col items-center">
+                <!-- Brand Icon -->
+                <div class="relative flex items-center justify-center mb-6">
+                    <div class="h-16 w-16 rounded-2xl bg-[#0f111a] border border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/10">
+                        <svg class="w-8 h-8 text-indigo-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <h1 class="text-3xl font-sans font-bold tracking-tight text-white mb-2">
+                    IntervAI
+                </h1>
+                <p class="text-xs font-mono text-slate-500 uppercase tracking-widest mb-8">AI-Powered Tech Interview Telemetry Engine</p>
+
+                <button id="enter-portal-btn" aria-label="Initialize IntervAI System" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold text-sm tracking-wide rounded-xl py-3.5 shadow-lg shadow-indigo-600/30 transition-all cursor-pointer active:scale-98">
+                    INITIALIZE COCH COCHING SESSION
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Header: Virtual Mentor Command Bar -->
+        <header class="border-b border-[#1f2433] bg-[#0b0c11] px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 rounded-xl bg-[#0f111a] border border-[#1f2433] flex items-center justify-center">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse shadow-md shadow-indigo-500/50"></span>
+                        <h1 class="text-sm font-sans font-bold tracking-wide text-white">
+                            IntervAI
+                        </h1>
+                        <span class="px-2 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Inputs (Track, Voice, Resume) -->
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Candidate Name -->
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">CANDIDATE:</span>
+                    <input type="text" id="candidate-name-input" value="Candidate" class="bg-[#06070a] border border-[#1f2433] text-slate-200 font-sans text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none w-28 transition-colors" />
+                </div>
+
+                <!-- Company Focus -->
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">FOCUS:</span>
+                    <select id="company-type-select" class="bg-[#06070a] border border-[#1f2433] text-slate-200 font-sans text-xs px-2.5 py-2 rounded-lg focus:border-indigo-500 focus:outline-none cursor-pointer transition-colors">
+                        <option value="product_based">PRODUCT TRACK</option>
+                        <option value="service_based">SERVICE TRACK</option>
+                    </select>
+                </div>
+
+                <!-- Target Job Track -->
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">ROLE:</span>
+                    <select id="job-track-select" class="bg-[#06070a] border border-[#1f2433] text-slate-200 font-sans text-xs px-2.5 py-2 rounded-lg focus:border-indigo-500 focus:outline-none cursor-pointer max-w-[150px] transition-colors">
+                        <!-- Dynamic Options -->
+                    </select>
+                </div>
+
+                <!-- Coach Voice -->
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">VOICE:</span>
+                    <select id="voice-select" class="bg-[#06070a] border border-[#1f2433] text-slate-200 font-sans text-xs px-2.5 py-2 rounded-lg focus:border-indigo-500 focus:outline-none cursor-pointer transition-colors">
+                        <option value="Aoede">AOEDE</option>
+                        <option value="Charon">CHARON</option>
+                        <option value="Kore">KORE</option>
+                        <option value="Puck">PUCK</option>
+                    </select>
+                </div>
+
+                <!-- Upload Resume Button -->
+                <input type="file" id="resume-file-input" accept=".pdf,.txt" class="hidden" />
+                <button id="resume-upload-btn" aria-label="Upload Resume File" class="bg-[#06070a] border border-[#1f2433] hover:border-indigo-500/50 text-slate-300 font-sans text-xs px-3 py-2 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5">
+                    <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                    <span id="resume-upload-text">RESUME</span>
+                </button>
+            </div>
+
+            <!-- Top Actions -->
+            <div class="flex items-center space-x-3">
+                <button id="toggle-overview-btn" aria-label="Open Memory Overview" class="px-3.5 py-2 rounded-lg text-xs font-sans font-semibold bg-[#0f111a] border border-[#1f2433] hover:border-indigo-500 text-slate-300 hover:text-white transition-all cursor-pointer">
+                    MEMORY LOG
+                </button>
+                <span id="session-badge" class="px-3 py-2 rounded-lg text-[11px] font-mono font-medium bg-[#06070a] border border-[#1f2433] text-indigo-400">
+                    ID: Loading...
+                </span>
+                <button id="end-session-btn" aria-label="End Session and Summarize" class="px-3.5 py-2 rounded-lg text-xs font-sans font-semibold bg-rose-950/40 hover:bg-rose-600 border border-rose-800/40 text-rose-300 hover:text-white transition-all cursor-pointer">
+                    TERMINATE
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Configuration Bar -->
+        <div class="p-3 bg-[#0b0c11] border-b border-[#1f2433] grid grid-cols-2 gap-2 md:hidden">
+            <select id="company-type-select-mobile" class="bg-[#08090d] border border-[#1f2433] text-slate-200 font-sans text-xs p-2 rounded-lg">
+                <option value="product_based">PRODUCT TRACK</option>
+                <option value="service_based">SERVICE TRACK</option>
+            </select>
+            <button onclick="document.getElementById('resume-file-input').click()" class="bg-[#08090d] border border-[#1f2433] text-indigo-400 font-sans text-xs p-2 rounded-lg text-center font-medium">
+                ATTACH RESUME
+            </button>
+        </div>
+
+        <!-- Dashboard Mobile Navigation Header -->
+        <div class="max-w-[1400px] w-full mx-auto px-4 pt-4 flex justify-center lg:hidden">
+            <div class="bg-[#0b0c11] border border-[#1f2433] rounded-xl p-1 flex space-x-1 relative z-10">
+                <button id="slide-tab-chat" aria-label="Switch to Interview Workstation" class="px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition bg-indigo-600 text-white cursor-pointer">
+                    FEED
+                </button>
+                <button id="slide-tab-metrics" aria-label="Switch to Performance Analytics" class="px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition text-slate-400 hover:text-slate-200 cursor-pointer">
+                    TELEMETRY
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Workstation Grid -->
+        <main class="flex-1 max-w-[1400px] w-full mx-auto p-4 md:p-6 overflow-hidden flex flex-col">
+            <div id="slide-track" class="flex w-[200%] lg:w-full h-full lg:!transform-none transition-transform duration-500 ease-out lg:grid lg:grid-cols-10 lg:gap-6">
+                
+                <!-- 3. Left Panel: The Interview Feed (Utilitarian & Clean) -->
+                <div class="w-1/2 lg:w-full lg:col-span-7 h-full flex-shrink-0 lg:flex-shrink flex flex-col">
+                    <section class="professional-card flex flex-col overflow-hidden h-full">
+                        
+                        <!-- Panel Header -->
+                        <div class="px-5 py-3.5 border-b border-[#1f2433] flex items-center justify-between bg-[#0b0c11]">
+                            <div class="flex items-center space-x-3">
+                                <div class="flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span class="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">HUD ONLINE</span>
+                                </div>
+                                <h2 class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">INTERACTIVE TERMINAL FEED</h2>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-[#06070a] px-3 py-1 rounded-lg border border-[#1f2433]">
+                                <span class="inline-block w-2 h-2 rounded-full bg-slate-500 animate-pulse" id="connection-dot"></span>
+                                <span class="text-[11px] font-mono text-slate-400 font-bold" id="connection-text">CONNECTING...</span>
+                            </div>
+                        </div>
+
+                        <!-- Chat Transcript Feed -->
+                        <div id="chat-transcript" class="flex-1 p-5 space-y-4 overflow-y-auto min-h-[360px] max-h-[500px]">
+                            <!-- Welcome System Log -->
+                            <div class="border-l-2 border-indigo-500 pl-4 py-2 text-slate-300 text-sm leading-relaxed">
+                                <span class="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider block mb-1">[ INTERVAI INITIALIZED ]</span>
+                                System ready. Press <strong>PUSH TO TALK</strong> or type in the input bar below to initiate cognitive evaluation session.
+                            </div>
+                        </div>
+
+                        <!-- Choice Option Container -->
+                        <div id="option-buttons-container" class="px-5 py-3.5 bg-[#0b0c11] border-t border-[#1f2433] hidden">
+                            <p class="text-xs font-mono font-bold text-indigo-400 mb-2 uppercase tracking-wide">
+                                <span>[ SELECT ROUTE TO PROCEED ]</span>
+                            </p>
+                            <div id="option-buttons-list" class="flex flex-col space-y-2">
+                                <!-- Dynamic Choice Buttons -->
+                            </div>
+                        </div>
+
+                        <!-- 3. Hardware-like Input Control Dock -->
+                        <div class="p-4 bg-[#0b0c11] border-t border-[#1f2433]">
+                            <div class="flex items-center gap-3">
+                                
+                                <!-- Text Input -->
+                                <div class="relative flex-1">
+                                    <input type="text" id="chat-text-input" placeholder="Type text response or execute command..." 
+                                           class="w-full bg-[#06070a] border border-[#1f2433] text-slate-200 font-sans text-xs rounded-lg px-4 py-3 focus:border-indigo-500 focus:outline-none placeholder-slate-600 transition" />
+                                </div>
+
+                                <!-- Send Text Button -->
+                                <button id="chat-send-btn" aria-label="Send Text Message" class="bg-[#141620] hover:bg-[#1a1d2d] border border-[#1f2433] hover:border-indigo-500/50 text-slate-200 font-sans font-semibold text-xs uppercase px-4 py-3 rounded-lg transition cursor-pointer flex items-center gap-1.5 active:scale-97">
+                                    <span>SEND</span>
+                                    <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                    </svg>
+                                </button>
+
+                                <!-- Visualizer Orb Status -->
+                                <div class="hidden sm:flex items-center gap-3.5 px-3.5 border-l border-[#1f2433]">
+                                    <div class="relative flex items-center justify-center">
+                                        <div id="visualizer-ripple-1" class="absolute h-8 w-8 rounded-full border border-indigo-500/20 animate-ping-slow hidden"></div>
+                                        <div id="visualizer-ripple-2" class="absolute h-7 w-7 rounded-full border border-blue-500/20 animate-pulse-slow"></div>
+                                        <div id="visualizer-orb" class="h-6 w-6 rounded-lg bg-[#06070a] border border-indigo-500/50 flex items-center justify-center z-10 transition-all duration-300">
+                                            <div id="visualizer-core" class="h-2 w-2 rounded-full bg-indigo-500 transition-all duration-300 animate-pulse"></div>
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] font-mono leading-tight">
+                                        <div id="audio-status-label" class="font-bold text-slate-300 uppercase tracking-wide">READY</div>
+                                        <div id="audio-sub-label" class="text-slate-500 uppercase">IDLE</div>
+                                        <div id="live-transcription-container" class="text-indigo-400 italic truncate max-w-[100px] hidden">
+                                            <span id="live-transcription-text">...</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tactical Rectangular Push-to-Talk Button -->
+                                <button id="mic-toggle-btn" aria-label="Toggle Microphone Push to Talk" class="bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-lg shadow-lg shadow-indigo-600/10 transition-all cursor-pointer flex items-center gap-2 active:scale-97 flex-shrink-0 select-none">
+                                    <svg id="mic-icon" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m8 0h-3m4 0a9 9 0 11-18 0v-2c0-2.21 1.79-4 4-4h8c2.21 0 4 1.79 4 4v2z" />
+                                    </svg>
+                                    <span id="mic-text">PUSH TO TALK</span>
+                                </button>
+
+                                <!-- Mode Toggle Button -->
+                                <button id="mode-toggle-btn" aria-label="Toggle Input Mode PTT or Continuous" class="px-3.5 py-3 rounded-lg bg-[#06070a] border border-[#1f2433] hover:bg-[#141620] hover:text-white text-slate-400 font-mono font-bold text-xs uppercase tracking-wide transition cursor-pointer">
+                                    PTT
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 4. Right Panel: Analytics & Telemetry -->
+                <div class="w-1/2 lg:w-full lg:col-span-3 h-full flex-shrink-0 lg:flex-shrink flex flex-col gap-5 overflow-y-auto lg:overflow-visible">
+                    
+                    <!-- Telemetry Card -->
+                    <div class="professional-card p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 border-b border-[#1f2433] pb-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse shadow-md shadow-indigo-500/50"></span>
+                                <h2 class="text-xs font-mono font-bold text-slate-200 uppercase tracking-widest">TELEMETRY & METRICS</h2>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-md text-[9px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
+                                REALTIME
+                            </span>
+                        </div>
+
+                        <!-- Linear Progress Gauges -->
+                        <div class="space-y-4 mb-5">
+                            <!-- Technical Accuracy Meter -->
+                            <div class="bg-[#06070a] border border-[#1f2433] p-3.5 rounded-xl">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-bold">Technical Accuracy</span>
+                                    <span id="tech-score-text" class="font-mono text-xl font-extrabold text-indigo-400">0%</span>
+                                </div>
+                                <div class="w-full bg-[#08090d] border border-[#1f2433] rounded-full h-2 overflow-hidden">
+                                    <div id="tech-score-ring" class="h-full bg-gradient-to-r from-indigo-500 to-indigo-400 transition-all duration-500 w-0"></div>
+                                </div>
+                            </div>
+
+                            <!-- Communication Accuracy Meter -->
+                            <div class="bg-[#06070a] border border-[#1f2433] p-3.5 rounded-xl">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-bold">Communication Clarity</span>
+                                    <span id="comm-score-text" class="font-mono text-xl font-extrabold text-blue-400">0%</span>
+                                </div>
+                                <div class="w-full bg-[#08090d] border border-[#1f2433] rounded-full h-2 overflow-hidden">
+                                    <div id="comm-score-ring" class="h-full bg-gradient-to-r from-blue-500 to-blue-400 transition-all duration-500 w-0"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Feedback Box -->
+                        <div class="bg-[#06070a] border border-[#1f2433] p-3.5 rounded-xl mb-5">
+                            <span class="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider block mb-1">[ MENTOR EVALUATION ]</span>
+                            <p id="live-feedback-status" class="text-xs font-sans text-slate-300 italic leading-relaxed">"Awaiting candidate input for analysis..."</p>
+                        </div>
+
+                        <!-- Strengths & Gaps Readouts -->
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center">
+                                    <span>SYSTEM STRENGTHS</span>
+                                </h3>
+                                <ul id="strengths-list" class="space-y-2">
+                                    <li class="font-mono text-xs text-slate-500 italic">[ PENDING EVALUATION ]</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider mb-2 flex items-center">
+                                    <span>DETECTED GAPS</span>
+                                </h3>
+                                <ul id="gaps-list" class="space-y-2">
+                                    <li class="font-mono text-xs text-slate-500 italic">[ PENDING EVALUATION ]</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Sessions Log Table -->
+                    <div id="history-panel" class="professional-card p-5">
+                        <div class="flex items-center space-x-2 mb-3 border-b border-[#1f2433] pb-2.5">
+                            <h3 class="text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">SERVER SESSION LOGS</h3>
+                        </div>
+                        <div id="history-sessions-list" class="space-y-2.5 max-h-[220px] overflow-y-auto pr-1">
+                            <p class="text-xs font-mono text-slate-500 italic">No past session records.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-[#1f2433] bg-[#0b0c11] text-center py-3 text-[10px] font-mono text-slate-500 uppercase tracking-wider">
+            IntervAI PROPRIETARY TELEMETRY | GEMINI MULTIMODAL LIVE API
+        </footer>
+
+    </div>
+
+    <!-- Audio & WebSocket Management JavaScript -->
+    <script>
+        // Generate or fetch session ID from localStorage
+        let sessionId = localStorage.getItem('interview_session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Math.random().toString(36).substring(2, 11);
+            localStorage.setItem('interview_session_id', sessionId);
+        }
+        document.getElementById('session-badge').innerText = `ID: ${sessionId}`;
+
+        // DOM elements
+        const chatTranscript = document.getElementById('chat-transcript');
+        const endSessionBtn = document.getElementById('end-session-btn');
+        const optionButtonsContainer = document.getElementById('option-buttons-container');
+        const optionButtonsList = document.getElementById('option-buttons-list');
+        const micToggleBtn = document.getElementById('mic-toggle-btn');
+        const micIcon = document.getElementById('mic-icon');
+        const micText = document.getElementById('mic-text');
+        const modeToggleBtn = document.getElementById('mode-toggle-btn');
+        const connectionDot = document.getElementById('connection-dot');
+        const connectionText = document.getElementById('connection-text');
+        
+        // Status indicator elements
+        const visualizerOrb = document.getElementById('visualizer-orb');
+        const visualizerCore = document.getElementById('visualizer-core');
+        const visualizerRipple1 = document.getElementById('visualizer-ripple-1');
+        const audioStatusLabel = document.getElementById('audio-status-label');
+        const audioSubLabel = document.getElementById('audio-sub-label');
+        
+        // Analytics card elements
+        const techScoreRing = document.getElementById('tech-score-ring');
+        const techScoreText = document.getElementById('tech-score-text');
+        const commScoreRing = document.getElementById('comm-score-ring');
+        const commScoreText = document.getElementById('comm-score-text');
+        const liveFeedbackStatus = document.getElementById('live-feedback-status');
+        const strengthsList = document.getElementById('strengths-list');
+        const gapsList = document.getElementById('gaps-list');
+        
+        // Historical Memory card elements
+        const memoryCard = document.getElementById('memory-card');
+        const memoryTier = document.getElementById('memory-tier');
+        const memorySummary = document.getElementById('memory-summary');
+        const memoryStrengths = document.getElementById('memory-strengths');
+        const memoryWeaknesses = document.getElementById('memory-weaknesses');
+
+        // States
+        let isPushToTalk = true;
+        let isRecording = false;
+        let isModelSpeaking = false;
+        let websocket = null;
+        let audioContextIn = null;
+        let mediaStream = null;
+        let recorderNode = null;
+        
+        // Audio output setup (24kHz for Gemini Live)
+        let audioContextOut = null;
+        let playerNode = null;
+
+        // Inline AudioWorklet script codes
+        const recorderWorkletCode = `
+        class RecorderProcessor extends AudioWorkletProcessor {
+            process(inputs, outputs, parameters) {
+                const input = inputs[0][0];
+                if (input) {
+                    this.port.postMessage(input);
+                }
+                return true;
+            }
+        }
+        registerProcessor('recorder-processor', RecorderProcessor);
+        `;
+
+        const playerWorkletCode = `
+        class PlayerProcessor extends AudioWorkletProcessor {
+            constructor() {
+                super();
+                this.buffer = [];
+                this.readOffset = 0;
+                this.port.onmessage = (e) => {
+                    if (e.data && e.data.command === "clear") {
+                        this.buffer = [];
+                        this.readOffset = 0;
+                    } else if (e.data) {
+                        this.buffer.push(...e.data);
+                        if (this.readOffset > 96000) { 
+                            this.buffer = this.buffer.slice(this.readOffset);
+                            this.readOffset = 0;
+                        }
+                    }
+                };
+            }
+
+            process(inputs, outputs, parameters) {
+                const output = outputs[0][0];
+                if (!output) return true;
+                for (let i = 0; i < output.length; i++) {
+                    if (this.readOffset < this.buffer.length) {
+                        output[i] = this.buffer[this.readOffset++];
+                    } else {
+                        output[i] = 0.0;
+                    }
+                }
+                return true;
+            }
+        }
+        registerProcessor('player-processor', PlayerProcessor);
+        `;
+
+        // Fetch latest session summary on load
+        async function fetchMemorySnapshot() {
+            try {
+                const res = await fetch(`/api/memory/latest`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.summary) {
+                        memoryCard.classList.remove('hidden');
+                        memoryTier.innerText = data.interview_tier || "N/A";
+                        memorySummary.innerText = data.summary;
+                        memoryStrengths.innerText = data.strengths ? data.strengths.join(", ") : "N/A";
+                        memoryWeaknesses.innerText = data.weaknesses ? data.weaknesses.join(", ") : "N/A";
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load historical memory:", err);
+            }
+        }
+        fetchMemorySnapshot();
+
+        // Fetch completed sessions list for history drawer
+        async function fetchSessionsHistory() {
+            try {
+                const res = await fetch('/api/sessions');
+                if (res.ok) {
+                    const sessions = await res.json();
+                    const listContainer = document.getElementById('history-sessions-list');
+                    if (sessions && sessions.length > 0) {
+                        listContainer.innerHTML = '';
+                        sessions.forEach(sess => {
+                            const date = new Date(sess.created_at).toLocaleDateString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'});
+                            const jobName = sess.job_track ? sess.job_track.toUpperCase() : "GENERAL";
+                            const focusName = sess.company_type === 'product_based' ? 'PRODUCT' : 'SERVICE';
+                            
+                            const card = document.createElement('div');
+                            card.className = "p-3 bg-[#06070a] border border-[#1f2433] rounded-lg flex items-center justify-between font-mono text-xs hover:border-indigo-500/50 transition duration-200";
+                            
+                            card.innerHTML = `
+                                <div>
+                                    <div class="flex items-center space-x-2 mb-0.5">
+                                        <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">${focusName}</span>
+                                        <span class="text-xs font-bold text-slate-200">${jobName}</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500">${date}</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${
+                                        sess.interview_tier === 'Expert' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                                        sess.interview_tier === 'Proficient' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' :
+                                        sess.interview_tier === 'Competent' ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20' :
+                                        'bg-slate-500/10 text-slate-400 border border-slate-500/20'
+                                    }">${sess.interview_tier}</span>
+                                    
+                                    <a href="/api/sessions/${sess.session_id}/download" aria-label="Download Session Report" class="p-1.5 rounded-md bg-[#0f111a] border border-[#1f2433] hover:border-indigo-500 text-slate-400 hover:text-white transition cursor-pointer" title="Download Report">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                    </a>
+                                    
+                                    <button onclick="loadPastSession('${sess.session_id}')" aria-label="View Session Transcript" class="p-1.5 rounded-md bg-[#0f111a] border border-[#1f2433] hover:border-indigo-500 text-indigo-400 transition cursor-pointer" title="View Transcript">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+
+                                    <button onclick="deletePastSession('${sess.session_id}')" aria-label="Delete Past Session" class="p-1.5 rounded-md bg-[#0f111a] border border-[#1f2433] hover:border-rose-500 text-rose-400 transition cursor-pointer" title="Delete Session">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            `;
+                            listContainer.appendChild(card);
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load sessions history:", err);
+            }
+        }
+        fetchSessionsHistory();
+
+        window.loadPastSession = async function(pastSessionId) {
+            try {
+                const res = await fetch(`/api/sessions/${pastSessionId}/transcript`);
+                if (res.ok) {
+                    const chatHistory = await res.json();
+                    
+                    const chatTranscript = document.getElementById('chat-transcript');
+                    chatTranscript.innerHTML = '';
+                    
+                    const banner = document.createElement('div');
+                    banner.className = "p-3.5 bg-[#06070a] border border-[#1f2433] rounded-lg mb-3 flex items-center justify-between font-mono text-xs";
+                    banner.innerHTML = `
+                        <div>
+                            <p class="font-bold text-indigo-400 uppercase tracking-wider">[ REVIEWING HISTORICAL SESSION ]</p>
+                            <p class="text-[10px] text-slate-500">ID: ${pastSessionId}</p>
+                        </div>
+                        <button onclick="exitSessionReview()" aria-label="Resume Active Coach Session" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold transition cursor-pointer">
+                            RESUME SYSTEM
+                        </button>
+                    `;
+                    chatTranscript.appendChild(banner);
+                    
+                    if (chatHistory && chatHistory.length > 0) {
+                        chatHistory.forEach(msg => {
+                            appendTranscriptMessage(msg.role === 'user' ? 'User' : 'Coach', msg.content);
+                        });
+                    } else {
+                        const emptyLog = document.createElement('p');
+                        emptyLog.className = "text-center text-xs font-mono text-slate-500 italic py-4";
+                        emptyLog.innerText = "No messages exchanged in this session.";
+                        chatTranscript.appendChild(emptyLog);
+                    }
+                }
+            } catch (err) {
+                console.error("Error loading past session:", err);
+                alert("Failed to load session transcript.");
+            }
+        };
+
+        window.exitSessionReview = function() {
+            window.location.reload();
+        };
+
+        window.deletePastSession = async function(pastSessionId) {
+            if (!confirm("Are you sure you want to permanently delete this interview session history?")) return;
+            try {
+                const res = await fetch(`/api/sessions/${pastSessionId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    fetchSessionsHistory();
+                    fetchMemorySnapshot();
+                    
+                    const chatTranscript = document.getElementById('chat-transcript');
+                    if (chatTranscript.innerHTML.includes(pastSessionId)) {
+                        chatTranscript.innerHTML = '<p class="text-xs font-mono text-slate-500 italic text-center py-8">Select a past session to review or start a new interview.</p>';
+                    }
+                } else {
+                    alert("Failed to delete session.");
+                }
+            } catch (err) {
+                console.error("Error deleting session:", err);
+                alert("System error deleting session.");
+            }
+        };
+
+        const JOB_ROLE_MATRIX = {
+            "product_based": {
+                "sde": "Software Development Engineer (Focus: DSA, High Scale, Low Latency, System Design)",
+                "genai": "AI/GenAI Engineer (Focus: Fine-Tuning, RAG, MLOps, Custom Model Pipeline Building)",
+                "data_eng": "Data Engineer (Focus: Distributed Streaming, Big Data Pipelines, Spark/Kafka Engine)",
+                "sre": "Platform / Site Reliability Engineer (Focus: Kubernetes, Infrastructure-as-Code, Chaos Engineering)",
+                "embedded": "Firmware / Embedded Architect (Focus: Low-level C, Real-time Operating Systems, Driver Dev)",
+                "pm": "Product Manager (Focus: Product Strategy, Roadmap, Metrics, User Personas, Feature Prioritization)",
+                "ux_designer": "UX/UI Product Designer (Focus: User Journeys, Wireframes, Figma, Usability Testing)",
+                "mobile_dev": "Mobile Application Engineer (Focus: React Native, Flutter, Swift/Kotlin, Local Storage)",
+                "security_eng": "Product Security Architect (Focus: Threat Modeling, Encryption, DevSecOps, Vulnerability Scanning)"
+            },
+            "service_based": {
+                "ase": "Associate Software Engineer (Focus: Framework Agility, Fast Deployment, Code Maintenance)",
+                "data_analyst": "Data Analyst (Focus: Business Intelligence, Advanced SQL, Reporting, Tableau/PowerBI)",
+                "cloud_ops": "Cloud Ops / Systems Admin (Focus: Infrastructure Migrations, IT Compliance, Access Controls)",
+                "sec_analyst": "Information Security Analyst (Focus: Log Auditing, Threat Detection Monitoring, SOC Compliance)",
+                "network_eng": "Network Deployment Specialist (Focus: Enterprise Configuration, Hardware Interfacing)",
+                "qa_eng": "Quality Assurance Engineer (Focus: Selenium, Automation Testing, CI/CD Integration, Bug Reporting)",
+                "biz_analyst": "Business Analyst (Focus: Requirements Gathering, Agile Scrum User Stories, Stakeholder Mapping)",
+                "devops_eng": "DevOps Specialist (Focus: Jenkins/GitHub Actions, Docker, Server Administration, Monitoring)",
+                "support_eng": "Technical Support Engineer (Focus: SLA Management, Ticket Resolution, Database Querying, Customer Relations)"
+            }
+        };
+
+        const companyTypeSelect = document.getElementById('company-type-select');
+        const companyTypeSelectMobile = document.getElementById('company-type-select-mobile');
+        const jobTrackSelect = document.getElementById('job-track-select');
+
+        function populateJobTracks() {
+            const selectedCompany = companyTypeSelect ? companyTypeSelect.value : (companyTypeSelectMobile ? companyTypeSelectMobile.value : "product_based");
+            const tracks = JOB_ROLE_MATRIX[selectedCompany];
+            
+            if (jobTrackSelect) {
+                jobTrackSelect.innerHTML = '';
+                for (const [key, value] of Object.entries(tracks)) {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.innerText = value;
+                    jobTrackSelect.appendChild(opt);
+                }
+            }
+        }
+
+        const voiceSelect = document.getElementById('voice-select');
+        const candidateNameInput = document.getElementById('candidate-name-input');
+
+        populateJobTracks();
+
+        if (companyTypeSelect) companyTypeSelect.onchange = () => { populateJobTracks(); reconnectWithNewParameters(); };
+        if (companyTypeSelectMobile) companyTypeSelectMobile.onchange = () => { populateJobTracks(); reconnectWithNewParameters(); };
+        if (jobTrackSelect) jobTrackSelect.onchange = () => { reconnectWithNewParameters(); };
+        if (voiceSelect) voiceSelect.onchange = () => { reconnectWithNewParameters(); };
+        if (candidateNameInput) candidateNameInput.onchange = () => { reconnectWithNewParameters(); };
+
+        function reconnectWithNewParameters() {
+            stopRecording();
+            stopAllAudio();
+            if (websocket) {
+                websocket.onclose = null;
+                websocket.close();
+            }
+            const nameVal = candidateNameInput ? candidateNameInput.value : 'Candidate';
+            appendSystemLog(`TRACK SWITCH: ${companyTypeSelect.value === 'product_based' ? 'PRODUCT' : 'SERVICE'} - ${jobTrackSelect.value.toUpperCase()} | CANDIDATE: ${nameVal}`);
+            connectWebSocket();
+        }
+
+        function connectWebSocket() {
+            const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const companyType = companyTypeSelect ? companyTypeSelect.value : 'product_based';
+            const jobTrack = jobTrackSelect ? jobTrackSelect.value : 'sde';
+            const voice = voiceSelect ? voiceSelect.value : 'Aoede';
+            const candidateName = candidateNameInput ? candidateNameInput.value : 'Candidate';
+            const wsUrl = `${wsProtocol}//${window.location.host}/ws/interview?session_id=${sessionId}&company_type=${companyType}&job_track=${jobTrack}&voice_name=${voice}&candidate_name=${encodeURIComponent(candidateName)}`;
+            
+            websocket = new WebSocket(wsUrl);
+            websocket.binaryType = 'arraybuffer';
+
+            websocket.onopen = () => {
+                connectionDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+                connectionText.innerText = "ONLINE";
+                updateStatusUI('ready');
+            };
+
+            websocket.onclose = () => {
+                connectionDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+                connectionText.innerText = "OFFLINE";
+                updateStatusUI('disconnected');
+                setTimeout(connectWebSocket, 3000);
+            };
+
+            websocket.onerror = (err) => {
+                console.error("WebSocket Error:", err);
+                connectionDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500 animate-bounce";
+                connectionText.innerText = "ERROR";
+            };
+
+            websocket.onmessage = (event) => {
+                const message = JSON.parse(event.data);
+                handleServerMessage(message);
+            };
+        }
+
+        function playPortalChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                
+                const compressor = ctx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-15, now);
+                compressor.knee.setValueAtTime(30, now);
+                compressor.ratio.setValueAtTime(12, now);
+                compressor.attack.setValueAtTime(0.003, now);
+                compressor.release.setValueAtTime(0.25, now);
+                compressor.connect(ctx.destination);
+
+                const masterGain = ctx.createGain();
+                masterGain.gain.setValueAtTime(0.0, now);
+                masterGain.gain.linearRampToValueAtTime(0.35, now + 1.2);
+                masterGain.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+                masterGain.connect(compressor);
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.Q.setValueAtTime(5, now);
+                filter.frequency.setValueAtTime(80, now);
+                filter.frequency.exponentialRampToValueAtTime(2500, now + 1.6);
+                filter.connect(masterGain);
+
+                const subFreqs = [55.00, 55.40];
+                subFreqs.forEach(freq => {
+                    const osc = ctx.createOscillator();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now);
+                    
+                    const oscGain = ctx.createGain();
+                    oscGain.gain.setValueAtTime(0.25, now);
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(filter);
+                    osc.start(now);
+                    osc.stop(now + 3.0);
+                });
+
+                const targetFreqs = [98.00, 146.83, 196.00, 246.94, 293.66, 392.00, 587.33];
+                targetFreqs.forEach((target, index) => {
+                    const osc = ctx.createOscillator();
+                    osc.type = index % 2 === 0 ? 'sawtooth' : 'triangle';
+                    const startFreq = 110 + (index * 8);
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(target, now + 1.4);
+                    
+                    const oscGain = ctx.createGain();
+                    oscGain.gain.setValueAtTime(0.18, now);
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(filter);
+                    osc.start(now);
+                    osc.stop(now + 3.0);
+                });
+
+            } catch (err) {
+                console.error("Portal chime failed:", err);
+            }
+        }
+
+        const enterPortalBtn = document.getElementById("enter-portal-btn");
+        const entranceOverlay = document.getElementById("entrance-overlay");
+
+        enterPortalBtn.onclick = () => {
+            playPortalChime();
+            entranceOverlay.classList.add("scale-110", "opacity-0");
+            connectWebSocket();
+
+            setTimeout(() => {
+                entranceOverlay.style.display = "none";
+            }, 700);
+        };
+
+        function handleServerMessage(message) {
+            switch(message.type) {
+                case "user_transcript":
+                    appendTranscriptMessage("User", message.text);
+                    updateStatusUI('listening');
+                    
+                    const liveTxContainer = document.getElementById('live-transcription-container');
+                    const liveTxText = document.getElementById('live-transcription-text');
+                    if (liveTxContainer && liveTxText) {
+                        liveTxContainer.classList.remove('hidden');
+                        liveTxText.innerText = message.text;
+                    }
+                    break;
+                case "model_transcript":
+                    appendTranscriptMessage("Coach", message.text);
+                    updateStatusUI('speaking');
+                    break;
+                case "audio":
+                    isModelSpeaking = true;
+                    playAudioChunk(message.data);
+                    updateStatusUI('speaking');
+                    break;
+                case "interrupted":
+                    isModelSpeaking = false;
+                    stopAllAudio();
+                    updateStatusUI('listening');
+                    appendSystemLog("INTERRUPTED");
+                    break;
+                case "analytics_update":
+                    updateAnalyticsUI(message.metrics);
+                    break;
+                case "turn_complete":
+                    isModelSpeaking = false;
+                    updateStatusUI('ready');
+                    const container = document.getElementById('live-transcription-container');
+                    if (container) {
+                        container.classList.add('hidden');
+                    }
+                    break;
+                default:
+                    console.log("Unhandled message type:", message);
+            }
+        }
+
+        function updateStatusUI(state) {
+            visualizerRipple1.classList.add('hidden');
+            visualizerOrb.className = "h-6 w-6 rounded-lg bg-[#06070a] border flex items-center justify-center z-10 transition-all duration-300";
+            
+            if (state === 'disconnected') {
+                visualizerOrb.classList.add('border-rose-500');
+                visualizerCore.className = "h-2 w-2 rounded-full bg-rose-500";
+                audioStatusLabel.innerText = "OFFLINE";
+                audioSubLabel.innerText = "RECONNECTING";
+            } 
+            else if (state === 'ready') {
+                visualizerOrb.classList.add('border-indigo-500');
+                visualizerCore.className = "h-2 w-2 rounded-full bg-indigo-500 animate-pulse";
+                audioStatusLabel.innerText = "READY";
+                audioSubLabel.innerText = "IDLE";
+            } 
+            else if (state === 'listening') {
+                visualizerRipple1.classList.remove('hidden');
+                visualizerOrb.classList.add('border-emerald-400');
+                visualizerCore.className = "h-2 w-2 rounded-full bg-emerald-400 scale-110";
+                audioStatusLabel.innerText = "LISTENING";
+                audioSubLabel.innerText = "PCM INGESTION";
+            } 
+            else if (state === 'speaking') {
+                visualizerRipple1.classList.remove('hidden');
+                visualizerOrb.classList.add('border-blue-400');
+                visualizerCore.className = "h-2 w-2 rounded-full bg-blue-400 animate-pulse";
+                audioStatusLabel.innerText = "SPEAKING";
+                audioSubLabel.innerText = "COACH STREAM";
+            }
+        }
+
+        let activeCoachBubble = null;
+        let activeUserBubble = null;
+
+        function appendTranscriptMessage(role, text) {
+            if (role === "User") {
+                optionButtonsContainer.classList.add('hidden');
+                optionButtonsList.innerHTML = '';
+            }
+
+            if (role === "User") {
+                activeCoachBubble = null;
+            } else if (role === "Coach") {
+                activeUserBubble = null;
+            }
+
+            if (role === "Coach" && activeCoachBubble) {
+                const textSpan = activeCoachBubble.querySelector('.message-content');
+                textSpan.innerHTML = formatMarkdownBold(text);
+                chatTranscript.scrollTop = chatTranscript.scrollHeight;
+                checkAndRenderOptions(text);
+                return;
+            }
+            if (role === "User" && activeUserBubble) {
+                const textSpan = activeUserBubble.querySelector('.message-content');
+                textSpan.innerHTML = formatMarkdownBold(text);
+                chatTranscript.scrollTop = chatTranscript.scrollHeight;
+                return;
+            }
+
+            const msgWrapper = document.createElement('div');
+            msgWrapper.className = "my-3";
+
+            const bubble = document.createElement('div');
+            bubble.className = role === "Coach"
+                ? "border-l-2 border-indigo-500 pl-4 py-2 text-slate-200 text-sm leading-relaxed font-sans"
+                : "bg-[#141620] border border-[#1f2433] p-4 rounded-xl max-w-[85%] ml-auto text-right text-slate-200 text-sm leading-relaxed shadow-md font-sans";
+
+            const headerLabel = document.createElement('div');
+            headerLabel.className = "text-[10px] font-mono font-extrabold uppercase tracking-wider mb-1.5";
+            headerLabel.innerHTML = role === "Coach" 
+                ? `<span class="text-indigo-400">[ INTERVAI EVALUATION ]</span>` 
+                : `<span class="text-blue-400">[ CANDIDATE RESPONSE ]</span>`;
+
+            const textSpan = document.createElement('div');
+            textSpan.className = "message-content";
+            textSpan.innerHTML = formatMarkdownBold(text);
+            
+            bubble.appendChild(headerLabel);
+            bubble.appendChild(textSpan);
+
+            msgWrapper.appendChild(bubble);
+            chatTranscript.appendChild(msgWrapper);
+            chatTranscript.scrollTop = chatTranscript.scrollHeight;
+
+            if (role === "Coach") {
+                activeCoachBubble = msgWrapper;
+                checkAndRenderOptions(text);
+            } else {
+                activeUserBubble = msgWrapper;
+            }
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function checkAndRenderOptions(text) {
+            const pattern = /\[CHOOSE OPTION TO CONTINUE\]:/i;
+            if (!pattern.test(text)) return;
+
+            const parts = text.split(pattern);
+            const optionsBlock = parts[1];
+            
+            const optionRegex = /^\s*([A-D])\)\s*(.+)$/gm;
+            let match;
+            const options = [];
+            
+            optionRegex.lastIndex = 0;
+            while ((match = optionRegex.exec(optionsBlock)) !== null) {
+                options.push({
+                    key: match[1],
+                    text: match[2].trim()
+                });
+            }
+
+            if (options.length > 0) {
+                optionButtonsList.innerHTML = '';
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left px-4 py-3 rounded-lg text-xs font-sans font-semibold bg-[#141620] hover:bg-[#1a1d2d] border border-[#1f2433] hover:border-indigo-500 text-indigo-300 transition duration-200 cursor-pointer shadow-sm";
+                    btn.innerText = `OPTION ${opt.key} — ${opt.text}`;
+                    btn.onclick = () => selectOption(opt.key, opt.text);
+                    optionButtonsList.appendChild(btn);
+                });
+                optionButtonsContainer.classList.remove('hidden');
+            }
+        }
+
+        function selectOption(key, text) {
+            const rawChoice = `I choose option ${key}: ${text}`;
+            appendTranscriptMessage("User", rawChoice);
+            
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                websocket.send(JSON.stringify({
+                    type: "text",
+                    text: rawChoice
+                }));
+            }
+            
+            optionButtonsContainer.classList.add('hidden');
+            optionButtonsList.innerHTML = '';
+        }
+
+        function appendSystemLog(log) {
+            const logDiv = document.createElement('div');
+            logDiv.className = "text-center text-[10px] text-slate-500 font-mono font-bold uppercase tracking-wider py-1.5 border-y border-[#1f2433] my-3";
+            logDiv.innerText = log;
+            chatTranscript.appendChild(logDiv);
+            chatTranscript.scrollTop = chatTranscript.scrollHeight;
+        }
+
+        // Live Performance Telemetry UI updates (Linear Meters & System Diagnostics)
+        function updateAnalyticsUI(metrics) {
+            if (!metrics) return;
+
+            const techScore = metrics.technical_accuracy_score || 0;
+            if (techScoreRing) {
+                if (techScoreRing.tagName.toLowerCase() === 'div') {
+                    techScoreRing.style.width = `${techScore}%`;
+                } else {
+                    const techOffset = 238.76 - (238.76 * techScore / 100);
+                    techScoreRing.style.strokeDashoffset = techOffset;
+                }
+            }
+            if (techScoreText) techScoreText.innerText = `${techScore}%`;
+
+            const commScore = metrics.communication_score || 0;
+            if (commScoreRing) {
+                if (commScoreRing.tagName.toLowerCase() === 'div') {
+                    commScoreRing.style.width = `${commScore}%`;
+                } else {
+                    const commOffset = 238.76 - (238.76 * commScore / 100);
+                    commScoreRing.style.strokeDashoffset = commOffset;
+                }
+            }
+            if (commScoreText) commScoreText.innerText = `${commScore}%`;
+
+            if (metrics.current_status) {
+                liveFeedbackStatus.innerText = `"${metrics.current_status}"`;
+            }
+
+            // Strengths Diagnostics
+            if (metrics.detected_strengths && metrics.detected_strengths.length > 0) {
+                strengthsList.innerHTML = '';
+                metrics.detected_strengths.forEach(str => {
+                    const li = document.createElement('li');
+                    li.className = "font-mono text-xs text-emerald-400 font-medium py-1.5 px-3 bg-emerald-950/20 border border-emerald-500/20 rounded-lg flex items-center gap-2";
+                    li.innerHTML = `<span class="text-emerald-500 font-bold">[ OK ]</span><span>${str}</span>`;
+                    strengthsList.appendChild(li);
+                });
+            } else {
+                strengthsList.innerHTML = '<li class="font-mono text-xs text-slate-500 italic">[ PENDING EVALUATION ]</li>';
+            }
+
+            // Gaps Diagnostics
+            if (metrics.detected_gaps && metrics.detected_gaps.length > 0) {
+                gapsList.innerHTML = '';
+                metrics.detected_gaps.forEach(gap => {
+                    const li = document.createElement('li');
+                    li.className = "font-mono text-xs text-rose-400 font-medium py-1.5 px-3 bg-rose-950/20 border border-rose-500/20 rounded-lg flex items-center gap-2";
+                    li.innerHTML = `<span class="text-rose-500 font-bold">[ WARN ]</span><span>${gap}</span>`;
+                    gapsList.appendChild(li);
+                });
+            } else {
+                gapsList.innerHTML = '<li class="font-mono text-xs text-slate-500 italic">[ PENDING EVALUATION ]</li>';
+            }
+        }
+
+        function resampleAudio(float32Array, inputSampleRate, outputSampleRate) {
+            if (inputSampleRate === outputSampleRate) {
+                return float32Array;
+            }
+            const ratio = inputSampleRate / outputSampleRate;
+            const newLength = Math.round(float32Array.length / ratio);
+            const result = new Float32Array(newLength);
+            for (let i = 0; i < newLength; i++) {
+                const pos = i * ratio;
+                const index = Math.floor(pos);
+                const nextIndex = Math.min(index + 1, float32Array.length - 1);
+                const weight = pos - index;
+                result[i] = float32Array[index] * (1 - weight) + float32Array[nextIndex] * weight;
+            }
+            return result;
+        }
+
+        async function initAudioContextOut() {
+            if (!audioContextOut) {
+                audioContextOut = new (window.AudioContext || window.webkitAudioContext)();
+                
+                const playerBlob = new Blob([playerWorkletCode], { type: 'application/javascript' });
+                const playerUrl = URL.createObjectURL(playerBlob);
+                
+                try {
+                    await audioContextOut.audioWorklet.addModule(playerUrl);
+                    playerNode = new AudioWorkletNode(audioContextOut, 'player-processor');
+                    playerNode.connect(audioContextOut.destination);
+                    console.log(`[Audio Engine] Player AudioWorklet initialized at ${audioContextOut.sampleRate}Hz.`);
+                } catch (workletErr) {
+                    console.error("Failed to load player AudioWorklet:", workletErr);
+                }
+            }
+            if (audioContextOut.state === 'suspended') {
+                audioContextOut.resume();
+            }
+        }
+
+        async function playAudioChunk(base64Data) {
+            await initAudioContextOut();
+            
+            const binary = window.atob(base64Data);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            
+            const int16Array = new Int16Array(bytes.buffer);
+            const float32Array = new Float32Array(int16Array.length);
+            for (let i = 0; i < int16Array.length; i++) {
+                float32Array[i] = int16Array[i] / 32768.0;
+            }
+            
+            const resampled = resampleAudio(float32Array, 24000, audioContextOut.sampleRate);
+            
+            if (playerNode) {
+                playerNode.port.postMessage(resampled);
+            }
+        }
+
+        function stopAllAudio() {
+            if (playerNode) {
+                playerNode.port.postMessage({ command: "clear" });
+            }
+        }
+
+        modeToggleBtn.onclick = () => {
+            isPushToTalk = !isPushToTalk;
+            if (isPushToTalk) {
+                modeToggleBtn.innerText = "PTT";
+                modeToggleBtn.className = "px-3.5 py-3 rounded-lg bg-[#06070a] border border-[#1f2433] hover:bg-[#141620] hover:text-white text-slate-400 font-mono font-bold text-xs uppercase tracking-wide transition cursor-pointer";
+                micText.innerText = "PUSH TO TALK";
+                stopRecording();
+            } else {
+                modeToggleBtn.innerText = "CONT";
+                modeToggleBtn.className = "px-3.5 py-3 rounded-lg bg-[#141620] border border-indigo-500/50 text-indigo-400 font-mono font-bold text-xs uppercase tracking-wide transition cursor-pointer";
+                micText.innerText = "CONTINUOUS";
+            }
+        };
+
+        micToggleBtn.onmousedown = (e) => {
+            if (e) e.preventDefault();
+            if (isPushToTalk) {
+                startRecording();
+            }
+        };
+
+        micToggleBtn.onmouseup = (e) => {
+            if (e) e.preventDefault();
+            if (isPushToTalk) {
+                stopRecording();
+            }
+        };
+
+        micToggleBtn.onmouseleave = (e) => {
+            if (isPushToTalk && isRecording) {
+                stopRecording();
+            }
+        };
+
+        micToggleBtn.ontouchstart = (e) => {
+            if (e) e.preventDefault();
+            if (isPushToTalk) {
+                startRecording();
+            }
+        };
+
+        micToggleBtn.ontouchend = (e) => {
+            if (e) e.preventDefault();
+            if (isPushToTalk) {
+                stopRecording();
+            }
+        };
+
+        micToggleBtn.ontouchcancel = (e) => {
+            if (e) e.preventDefault();
+            if (isPushToTalk && isRecording) {
+                stopRecording();
+            }
+        };
+
+        micToggleBtn.onclick = (e) => {
+            if (!isPushToTalk) {
+                if (isRecording) {
+                    stopRecording();
+                    micText.innerText = "CONTINUOUS";
+                } else {
+                    startRecording();
+                    micText.innerText = "STOP CONTINUOUS";
+                }
+            }
+        };
+
+        async function startRecording() {
+            if (isRecording) return;
+            isRecording = true;
+            
+            micToggleBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'text-white');
+            micToggleBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white', 'shadow-lg', 'shadow-emerald-600/20');
+            updateStatusUI('listening');
+            
+            if (audioContextOut) audioContextOut.resume();
+
+            if (!window.isSecureContext) {
+                console.warn("Browser WebRTC APIs require a secure context (HTTPS or localhost). Current origin: " + window.location.origin);
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                stopRecording();
+                let errMsg = "Microphone access is not supported or blocked in this browser context.";
+                if (!window.isSecureContext && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+                    errMsg = "Microphone access requires a secure context (HTTPS or localhost).";
+                }
+                appendTranscriptMessage("Coach", `**System Error**: ${errMsg}`);
+                return;
+            }
+
+            const constraints = {
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                }
+            };
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+                audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+                const source = audioContextIn.createMediaStreamSource(mediaStream);
+
+                const useScriptProcessorFallback = (sourceNode) => {
+                    console.log("[Audio Engine] Initializing ScriptProcessorNode fallback.");
+                    recorderNode = audioContextIn.createScriptProcessor(2048, 1, 1);
+                    recorderNode.onaudioprocess = (e) => {
+                        if (!isRecording || isModelSpeaking) return;
+                        const inputData = e.inputBuffer.getChannelData(0);
+                        const pcm16Buffer = float32ToPcm16(inputData);
+                        
+                        if (websocket && websocket.readyState === WebSocket.OPEN) {
+                            websocket.send(JSON.stringify({
+                                type: "audio",
+                                data: base64ArrayBuffer(pcm16Buffer)
+                            }));
+                        }
+                    };
+                    sourceNode.connect(recorderNode);
+                    recorderNode.connect(audioContextIn.destination);
+                };
+
+                if (audioContextIn.audioWorklet) {
+                    try {
+                        const recorderBlob = new Blob([recorderWorkletCode], { type: 'application/javascript' });
+                        const recorderUrl = URL.createObjectURL(recorderBlob);
+                        await audioContextIn.audioWorklet.addModule(recorderUrl);
+                        
+                        recorderNode = new AudioWorkletNode(audioContextIn, 'recorder-processor');
+                        recorderNode.port.onmessage = (e) => {
+                            if (!isRecording || isModelSpeaking) return;
+                            const inputData = e.data;
+                            const pcm16Buffer = float32ToPcm16(inputData);
+                            
+                            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                                websocket.send(JSON.stringify({
+                                    type: "audio",
+                                    data: base64ArrayBuffer(pcm16Buffer)
+                                }));
+                            }
+                        };
+                        source.connect(recorderNode);
+                        recorderNode.connect(audioContextIn.destination);
+                    } catch (workletErr) {
+                        console.warn("AudioWorklet failed, falling back to ScriptProcessorNode:", workletErr);
+                        useScriptProcessorFallback(source);
+                    }
+                } else {
+                    useScriptProcessorFallback(source);
+                }
+
+            } catch (err) {
+                console.error("Failed to access microphone:", err);
+                stopRecording();
+                
+                let displayMsg = `Unable to access microphone hardware: ${err.name} - ${err.message || 'Unknown device error'}.`;
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    displayMsg = "Microphone permission denied. Please allow microphone access in browser settings.";
+                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    displayMsg = "No microphone hardware found.";
+                } else if (err.name === 'OverconstrainedError') {
+                    displayMsg = "Microphone hardware constraints cannot be satisfied by the device.";
+                }
+                
+                appendTranscriptMessage("Coach", `**System Error**: ${displayMsg}`);
+            }
+        }
+
+        function stopRecording() {
+            if (!isRecording) return;
+            isRecording = false;
+            
+            micToggleBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'text-white', 'shadow-lg', 'shadow-emerald-600/20');
+            micToggleBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-500', 'text-white');
+            updateStatusUI('ready');
+
+            // Wait 250ms for buffer flush before cleaning up resources
+            setTimeout(() => {
+                if (isPushToTalk && websocket && websocket.readyState === WebSocket.OPEN) {
+                    websocket.send(JSON.stringify({
+                        type: "end_turn"
+                    }));
+                }
+
+                if (recorderNode) {
+                    recorderNode.disconnect();
+                    recorderNode = null;
+                }
+                if (audioContextIn) {
+                    audioContextIn.close().catch(() => {});
+                    audioContextIn = null;
+                }
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(track => track.stop());
+                    mediaStream = null;
+                }
+            }, 250);
+        }
+
+        function float32ToPcm16(input) {
+            const buffer = new ArrayBuffer(input.length * 2);
+            const view = new DataView(buffer);
+            for (let i = 0; i < input.length; i++) {
+                let s = Math.max(-1, Math.min(1, input[i]));
+                view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+            return buffer;
+        }
+
+        function base64ArrayBuffer(arrayBuffer) {
+            let binary = '';
+            const bytes = new Uint8Array(arrayBuffer);
+            const len = bytes.byteLength;
+            for (let i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return window.btoa(binary);
+        }
+
+        endSessionBtn.onclick = async () => {
+            appendSystemLog("COMPILING SESSION TELEMETRY SUMMARY...");
+            try {
+                const res = await fetch(`/api/session/end?session_id=${sessionId}`, {
+                    method: 'POST'
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    appendTranscriptMessage("Coach", `**Session Ended**\n\n**Overview:** ${data.summary}\n\n**Tier:** ${data.interview_tier}\n\n**Strengths:**\n- ${data.strengths.join("\n- ")}\n\n**Gaps to Improve:**\n- ${data.weaknesses.join("\n- ")}`);
+                    fetchMemorySnapshot();
+                    localStorage.removeItem('interview_session_id');
+                } else {
+                    const err = await res.json();
+                    appendTranscriptMessage("Coach", `**Error ending session**: ${err.detail || 'Unknown error'}`);
+                }
+            } catch (err) {
+                console.error("Error summarizing session:", err);
+                appendTranscriptMessage("Coach", "**System Error**: Unable to complete session summary.");
+            }
+        };
+
+        const resumeFileInput = document.getElementById('resume-file-input');
+        const resumeUploadBtn = document.getElementById('resume-upload-btn');
+        const resumeUploadText = document.getElementById('resume-upload-text');
+
+        resumeUploadBtn.onclick = () => {
+            resumeFileInput.click();
+        };
+
+        resumeFileInput.onchange = async () => {
+            if (resumeFileInput.files.length === 0) return;
+            
+            const file = resumeFileInput.files[0];
+            resumeUploadText.innerText = "PARSING";
+            resumeUploadBtn.disabled = true;
+            
+            const formData = new FormData();
+            formData.append("file", file);
+            
+            try {
+                const res = await fetch(`/api/resume/upload?session_id=${sessionId}`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    resumeUploadText.innerText = "LINKED";
+                    resumeUploadBtn.classList.add('border-emerald-500', 'text-emerald-400');
+                    appendSystemLog(`Resume attached: ${file.name}`);
+                    appendTranscriptMessage("Coach", `**Resume Loaded**: Successfully ingested **${file.name}**. Evaluation parameters have been calibrated!`);
+                    
+                    reconnectWithNewParameters();
+                } else {
+                    const err = await res.json();
+                    resumeUploadText.innerText = "FAILED";
+                    resumeUploadBtn.classList.add('border-rose-500', 'text-rose-400');
+                    alert(`Failed to parse resume: ${err.detail || 'Unknown error'}`);
+                }
+            } catch (err) {
+                console.error("Error uploading resume:", err);
+                resumeUploadText.innerText = "ERROR";
+                alert("System error uploading resume.");
+            } finally {
+                resumeUploadBtn.disabled = false;
+            }
+        };
+
+        const chatTextInput = document.getElementById('chat-text-input');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+
+        async function sendTextMessage() {
+            const text = chatTextInput.value.trim();
+            if (!text) return;
+            
+            chatTextInput.value = '';
+            
+            appendTranscriptMessage("User", text);
+            updateStatusUI('speaking');
+            
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                websocket.send(JSON.stringify({
+                    type: "text",
+                    text: text
+                }));
+            } else {
+                appendTranscriptMessage("Coach", "**System Error**: WebSocket is disconnected.");
+            }
+        }
+
+        chatSendBtn.onclick = sendTextMessage;
+        chatTextInput.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendTextMessage();
+            }
+        };
+
+        const toggleOverviewBtn = document.getElementById("toggle-overview-btn");
+        const closeOverviewBtn = document.getElementById("close-overview-btn");
+        const overviewDrawer = document.getElementById("overview-drawer");
+        const overviewDrawerBackdrop = document.getElementById("overview-drawer-backdrop");
+
+        function openOverviewDrawer() {
+            overviewDrawerBackdrop.classList.remove("hidden");
+            setTimeout(() => {
+                overviewDrawerBackdrop.classList.add("opacity-100");
+                overviewDrawer.classList.remove("translate-x-full");
+            }, 10);
+        }
+
+        function closeOverviewDrawer() {
+            overviewDrawerBackdrop.classList.remove("opacity-100");
+            overviewDrawer.classList.add("translate-x-full");
+            setTimeout(() => {
+                overviewDrawerBackdrop.classList.add("hidden");
+            }, 300);
+        }
+
+        toggleOverviewBtn.onclick = openOverviewDrawer;
+        closeOverviewBtn.onclick = closeOverviewDrawer;
+        overviewDrawerBackdrop.onclick = closeOverviewDrawer;
+
+        const slideTabChat = document.getElementById("slide-tab-chat");
+        const slideTabMetrics = document.getElementById("slide-tab-metrics");
+        const slideTrack = document.getElementById("slide-track");
+
+        function showChatSlide() {
+            slideTrack.style.transform = 'translateX(0%)';
+            slideTabChat.className = "px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition bg-indigo-600 text-white cursor-pointer";
+            slideTabMetrics.className = "px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition text-slate-400 hover:text-slate-200 cursor-pointer";
+        }
+
+        function showMetricsSlide() {
+            slideTrack.style.transform = 'translateX(-50%)';
+            slideTabMetrics.className = "px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition bg-indigo-600 text-white cursor-pointer";
+            slideTabChat.className = "px-4 py-1.5 rounded-lg text-xs font-sans font-bold transition text-slate-400 hover:text-slate-200 cursor-pointer";
+        }
+
+        slideTabChat.onclick = showChatSlide;
+        slideTabMetrics.onclick = showMetricsSlide;
+
+        // Window-level safety release events for Push-to-Talk dragging
+        window.addEventListener('mouseup', () => {
+            if (isPushToTalk && isRecording) {
+                stopRecording();
+            }
+        });
+        window.addEventListener('touchend', () => {
+            if (isPushToTalk && isRecording) {
+                stopRecording();
+            }
+        });
+        window.addEventListener('touchcancel', () => {
+            if (isPushToTalk && isRecording) {
+                stopRecording();
+            }
+        });
+    </script>
+
+    <!-- Slide-out Memory Drawer -->
+    <div id="overview-drawer-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
+    <div id="overview-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-[#0b0c11] border-l border-[#1f2433] z-50 transform translate-x-full transition-transform duration-300 ease-out shadow-2xl p-6 flex flex-col font-mono">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-[#1f2433] mb-6">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <h3 class="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">[ HISTORICAL MEMORY LOG ]</h3>
+            </div>
+            <button id="close-overview-btn" aria-label="Close Memory Drawer" class="p-1.5 rounded-lg bg-[#0f111a] border border-[#1f2433] hover:border-indigo-500 text-slate-400 hover:text-slate-200 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Drawer Body -->
+        <div id="memory-card" class="flex-1 overflow-y-auto space-y-4 pr-1 hidden">
+            <div class="space-y-4 text-xs font-mono">
+                <div>
+                    <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1">OVERALL RATING TIER</span>
+                    <span id="memory-tier" class="inline-block px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase font-bold">N/A</span>
+                </div>
+                
+                <div>
+                    <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1.5">EXECUTIVE SUMMARY</span>
+                    <p class="text-slate-300 leading-relaxed text-xs p-3.5 bg-[#08090d] border border-[#1f2433] rounded-lg" id="memory-summary">No past performance summary found. Complete an interview session first to save your cognitive memory context.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 gap-4 pt-2">
+                    <div>
+                        <span class="text-emerald-400 font-bold text-xs block mb-1.5 flex items-center space-x-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>OBSERVED STRENGTHS:</span>
+                        </span>
+                        <span id="memory-strengths" class="text-xs text-slate-400 block pl-3 leading-relaxed">N/A</span>
+                    </div>
+                    <div>
+                        <span class="text-rose-400 font-bold text-xs block mb-1.5 flex items-center space-x-1.5">
+                            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                            <span>IMPROVEMENT GAPS:</span>
+                        </span>
+                        <span id="memory-weaknesses" class="text-xs text-slate-400 block pl-3 leading-relaxed">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
