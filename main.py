@@ -483,7 +483,7 @@ Please resume the interview smoothly from the last exchange in the transcript.
     gemini_model = os.getenv("GEMINI_MODEL", "models/gemini-2.5-flash-native-audio-latest")
     gemini_url = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key={api_key}"
     
-    print(f"[WebSocket Proxy] Connecting to Gemini Live API: {gemini_url} with model {gemini_model}...")
+    print(f"[WebSocket Proxy] Connecting to Gemini Live API with model {gemini_model}...")
     try:
         async with websockets.connect(gemini_url) as gemini_ws:
             print("[WebSocket Proxy] Connected to Gemini Live API. Sending setup message...")
